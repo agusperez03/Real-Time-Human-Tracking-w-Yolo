@@ -1,0 +1,59 @@
+.tracking-settings-form {
+  padding: 10px 0;
+}
+
+.tracking-settings-form .form-label {
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.tracking-settings-form .form-select {
+  background-color: #f8f9fa;
+  border: 1px solid #ced4da;
+  padding: 8px 12px;
+  border-radius: 4px;
+  width: 100%;
+  font-size: 14px;
+}
+
+.tracking-settings-form .form-select:focus {
+  border-color: #80bdff;
+  outline: 0;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.status-indicator {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.status-connected {
+  background-color: #28a745;
+}
+
+.status-disconnected {
+  background-color: #ffc107;
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border-radius: 4px;
+  margin-top: 15px;
+}
+
+.alert-warning {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeeba;
+}
+
+.alert-success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}

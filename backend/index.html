@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>YOLOv8 Realtime - Dual View</title>
+    <style>
+      .container {
+        display: flex;
+        gap: 1rem;
+      }
+      video,
+      canvas {
+        border: 1px solid #ccc;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Detección en Tiempo Real (Original vs Procesado)</h1>
+    <input type="file" id="videoInput" accept="video/*" />
+
+    <div class="container">
+      <!-- Vídeo original -->
+      <video id="video" width="320" height="240" controls></video>
+
+      <!-- Canvas donde pintaremos el frame procesado -->
+      <canvas id="canvasProcessed" width="320" height="240"></canvas>
+    </div>
+
+    <script>
+      const videoInput = document.getElementById("videoInput");
+      const video = document.getElementById("video");
+      const canvasOut = document.getElementById("canvasProcessed");
+      const ctxOut = canvasOut.getContext("2d");
+
+      // Canvas offscreen para capturar frames
+      const offCanvas = document.createElement("canvas");
+      offCanvas.width = 320;
+      offCanvas.height = 240;
+      const offCtx = offCanvas.getContext("2d");
+
+      let ws;
+
+      videoInput.addEventListener("change", async () => {
+        const file = videoInput.files[0];
+        if (!file) return;
+
+        // Cargamos y reproducimos el vídeo
+        video.src = URL.createObjectURL(file);
+        await video.play();
+
+        // Abrimos WebSocket
+        ws = new WebSocket("ws://localhost:8000/ws/realtime");
+        ws.binaryType = "arraybuffer";
+
+        ws.onopen = () => {
+          console.log("WebSocket conectado, comenzamos a enviar frames.");
+          captureFrame();
+        };
+
+        ws.onmessage = (event) => {
+          // Recibimos frame procesado (JPEG)
+          const blob = new Blob([event.data], { type: "image/jpeg" });
+          const img = new Image();
+          img.onload = () => {
+            ctxOut.drawImage(img, 0, 0, canvasOut.width, canvasOut.height);
+          };
+          img.src = URL.createObjectURL(blob);
+        };
+
+        ws.onclose = () => console.log("WebSocket cerrado");
+
+        function captureFrame() {
+          // Dibujamos el vídeo en offscreen para leer píxeles
+          offCtx.drawImage(video, 0, 0, offCanvas.width, offCanvas.height);
+          offCanvas.toBlob((blob) => {
+            if (ws.readyState === WebSocket.OPEN) {
+              blob.arrayBuffer().then((buf) => ws.send(buf));
+            }
+          }, "image/jpeg");
+
+          // Programamos el siguiente frame (15 FPS)
+          if (!video.paused && !video.ended) {
+            setTimeout(captureFrame, 1000 / 15);
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

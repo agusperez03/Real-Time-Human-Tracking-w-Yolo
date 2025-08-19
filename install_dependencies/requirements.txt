@@ -1,0 +1,25 @@
+fastapi
+uvicorn[standard]
+python-multipart
+requests 
+pystray
+pyinstaller
+yt_dlp
+# Dependencias del Sistema de Tracking de Personas
+# ================================================
+
+# Deep Learning y Computer Vision
+ultralytics>=8.0.0        # YOLOv8 para detección de objetos
+torch>=1.9.0              # PyTorch (backend para YOLOv8)
+torchvision>=0.10.0       # Utilidades de visión para PyTorch
+
+# Procesamiento de imágenes y video
+opencv-python>=4.5.0      # OpenCV para manipulación de video e imágenes
+numpy>=1.20.0             # Operaciones numéricas y arrays
+
+# Utilidades adicionales (opcionales)
+matplotlib>=3.3.0         # Para visualización de datos y gráficos
+Pillow>=8.0.0             # Procesamiento adicional de imágenes
+
+# Tracking y seguimiento de objetos
+deep-sort-realtime>=1.3.0 # DeepSORT para tracking robusto de personas
